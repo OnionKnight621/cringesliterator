@@ -5,7 +5,7 @@ const CYR_ALPHABET = constants.CYR.join("");
 const LAT_CRI_ALPHABET = constants.LAT_CRI.join("");
 const CYR_CRI_ALPHABET = constants.CYR_CRI.join("");
 
-function identifyLanguage(input: string) {
+function identifyLanguage(input: string): LANGUAGES {
   const clearedInput = input.replace(REPLACE_REGEXP, "");
 
   const languages = {
@@ -16,12 +16,9 @@ function identifyLanguage(input: string) {
   };
 
   let lang = LANGUAGES.CYR;
-  // @ts-ignore
-  Object.entries(languages).forEach(([key, value]) => {
-    if (value.test(clearedInput) == true) {
-      lang = key as LANGUAGES;
-    }
-  });
+  for (const [key, value] of Object.entries(languages)) {
+    if (value.test(clearedInput)) lang = key as LANGUAGES;
+  }
 
   return lang;
 }
