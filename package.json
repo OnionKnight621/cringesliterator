@@ -1,10 +1,12 @@
 {
   "name": "cringesliterator",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Swaps letters for look-alike characters and back",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
-  "files": ["lib"],
+  "files": [
+    "lib"
+  ],
   "type": "commonjs",
   "scripts": {
     "build": "tsc",
